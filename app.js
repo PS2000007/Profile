@@ -1173,7 +1173,7 @@ function buildSkills() {
             <span class="skill-item__pct" style="color:${c}">${s.level}%</span>
           </div>
           <div class="skill-item__track">
-            <div class="skill-item__fill" data-level="${s.level}" style="background:linear-gradient(90deg,${c},${c}aa)"></div>
+            <div class="skill-item__fill" data-level="${s.level}" style="background:linear-gradient(90deg,${c},color-mix(in srgb, ${c} 67%, transparent))"></div>
           </div>
         </div>`;
       }).join('')}`;
