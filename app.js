@@ -617,17 +617,25 @@ function initPreloader(done) {
 ════════════════════════════════════════════════════ */
 (function initMobileNav() {
   const burger = $('burger'), menu = $('mobileMenu');
-  burger.addEventListener('click', () => {
-    const open = burger.classList.toggle('open');
+  const setOpen = open => {
+    burger.classList.toggle('open', open);
     menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  setOpen(false);
+  burger.addEventListener('click', () => {
+    const open = !burger.classList.contains('open');
+    setOpen(open);
     if (open) {
       gsap.from(menu, { opacity: 0, y: -12, duration: 0.35, ease: 'power3.out' });
       gsap.from(qsa('a', menu), { opacity: 0, x: -20, duration: 0.4, stagger: 0.06, ease: 'power3.out' });
     }
   });
-  qsa('a', menu).forEach(a => a.addEventListener('click', () => {
-    burger.classList.remove('open'); menu.classList.remove('open');
-  }));
+  // Delegated: the menu links are built later (buildNav), so bind on the container
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  // Close if the screen grows past the menu breakpoint (rotate / resize)
+  matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 })();
 
 /* ════════════════════════════════════════════════════
@@ -1243,8 +1251,8 @@ function buildProjects() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
         <h4 class="project-small__title" style="margin:0">${p.title}</h4>
         <div style="display:flex;gap:6px">
-          ${p.github ? `<a href="${p.github}" target="_blank" style="color:var(--text-muted)">${GH_ICON}</a>` : ''}
-          ${p.live   ? `<a href="${p.live}"   target="_blank" style="color:var(--text-muted)">${EXT_ICON}</a>` : ''}
+          ${p.github ? `<a class="project-small__link" href="${p.github}" target="_blank" rel="noopener noreferrer" aria-label="${p.title} on GitHub">${GH_ICON}</a>` : ''}
+          ${p.live   ? `<a class="project-small__link" href="${p.live}" target="_blank" rel="noopener noreferrer" aria-label="${p.title} live demo">${EXT_ICON}</a>` : ''}
         </div>
       </div>
       <p class="project-small__desc">${p.desc}</p>
