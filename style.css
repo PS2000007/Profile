@@ -1065,7 +1065,7 @@ button { cursor: none; }
 .timeline__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .timeline__period {
   font-family: 'JetBrains Mono', monospace;
-  font-size: .75rem; color: var(--text-dim);
+  font-size: .75rem; color: var(--text-muted);
   background: rgba(255,255,255,.04);
   border: 1px solid var(--border);
   border-radius: 100px;
@@ -1180,13 +1180,13 @@ button { cursor: none; }
   background: rgba(255,255,255,.04);
   border: 1px solid var(--border);
   font-size: .7rem;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-family: 'JetBrains Mono', monospace;
   transition: border-color .2s, color .2s;
 }
 .project-card:hover .project-card__tech span {
-  border-color: rgba(124,58,237,.15);
-  color: var(--text-muted);
+  border-color: rgba(124,58,237,.25);
+  color: var(--text);
 }
 
 .projects__more-title {
@@ -1227,7 +1227,8 @@ button { cursor: none; }
 ═══════════════════════════════════════════════════════ */
 .certs__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+  justify-content: center;
   gap: 20px;
 }
 .cert-card {
@@ -1257,7 +1258,7 @@ button { cursor: none; }
 }
 .cert-card__title { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
 .cert-card__org { font-size: .72rem; font-weight: 600; letter-spacing: .5px; }
-.cert-card__year { font-size: .7rem; color: var(--text-dim); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+.cert-card__year { font-size: .7rem; color: var(--text-muted); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
 
 /* ═══════════════════════════════════════════════════════
    EDUCATION
@@ -1320,7 +1321,7 @@ button { cursor: none; }
 .edu-card__school { color: var(--text-muted); font-size: .9rem; line-height: 1.5; margin-bottom: 14px; }
 .edu-card__meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  font-size: .78rem; color: var(--text-dim);
+  font-size: .78rem; color: var(--text-muted);
 }
 .edu-card__period {
   font-family: 'JetBrains Mono', monospace;
@@ -1635,7 +1636,7 @@ button { cursor: none; }
   .skills__grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
   .projects__featured { grid-template-columns: 1fr 1fr; }
   .projects__grid { grid-template-columns: 1fr 1fr; }
-  .certs__grid { grid-template-columns: repeat(2, 1fr); }
+
 }
 
 @media (max-width: 900px) {
@@ -1647,6 +1648,7 @@ button { cursor: none; }
   }
   .hero__visual { order: -1; }
   .hero__actions, .hero__stats { justify-content: center; }
+  .hero__scroll-hint { display: none; }   /* overlapped the stats row on phones */
   .hero__tagline { margin: 0 auto 36px; }
   .hero__role { justify-content: center; }
 

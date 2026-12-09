@@ -348,7 +348,7 @@ function initCounters() {
   const statsEl = $('heroStats');
   if (!statsEl) return;
   ScrollTrigger.create({
-    trigger: statsEl, start: 'top 85%', once: true,
+    trigger: statsEl, start: 'top bottom', once: true,
     onEnter: () => {
       qsa('.stat__num', statsEl).forEach(el => {
         const target = +el.dataset.target;

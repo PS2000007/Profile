@@ -22,6 +22,23 @@
   // so make local paths relative. Full URLs are left alone.
   const localPath = p => /^[a-z]+:\/\//i.test(str(p)) ? str(p) : str(p).replace(/^\/+/, '');
 
+  // "May 2022 — Present"  →  "May 2022 — Present · 4 yrs 7 mos" (recomputed on every visit)
+  const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  function withTenure(period) {
+    const m = period.match(/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{4}).*present/i);
+    if (!m) return period;
+    const start = MONTHS.indexOf(m[1].toLowerCase());
+    if (start < 0) return period;
+    const now = new Date();
+    const total = (now.getFullYear() - +m[2]) * 12 + now.getMonth() - start;
+    if (total < 1) return period;
+    const y = Math.floor(total / 12), mo = total % 12;
+    const parts = [];
+    if (y) parts.push(`${y} yr${y === 1 ? '' : 's'}`);
+    if (mo) parts.push(`${mo} mo${mo === 1 ? '' : 's'}`);
+    return `${period} · ${parts.join(' ')}`;
+  }
+
   function applyProfile(data) {
     const p = data.personal || {};
     CONFIG.personal = {
@@ -44,7 +61,7 @@
     }));
 
     CONFIG.experience = arr(data.experience).map(j => ({
-      role: str(j.role), company: str(j.company), period: str(j.period), type: str(j.type),
+      role: str(j.role), company: str(j.company), period: withTenure(str(j.period)), type: str(j.type),
       highlights: arr(j.highlights).map(rich),
       projects: arr(j.projects).map(pr => ({ name: str(pr.name), stack: str(pr.stack), highlights: arr(pr.highlights).map(rich) })),
       tags: arr(j.tags),

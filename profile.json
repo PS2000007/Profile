@@ -7,7 +7,7 @@
     "bio": [
       "I'm a **Full Stack Developer** with **{experience}** of professional experience designing, developing, and deploying enterprise web applications using **C#, .NET, Angular, SQL Server**, and **Microsoft Azure**.",
       "I build secure **RESTful Web APIs**, responsive single-page applications, and **event-driven cloud services** with Azure Functions and Service Bus — following **SOLID principles**, design patterns, and clean, layered architecture. My toolkit spans Entity Framework Core, Dapper, Azure Blob Storage, JWT/RBAC security, and SQL performance tuning.",
-      "I work across the full delivery lifecycle — **requirement analysis, development, code review, unit testing, deployment**, and **production support** — and use **AI-assisted development** (GitHub Copilot, Claude, ChatGPT) for refactoring and test scaffolding."
+      "I work across the full delivery lifecycle — **requirement analysis, development, code review, deployment**, and **production support** — **mentor junior developers**, and work directly with clients on requirements. I use **Azure AI (Document Intelligence, OpenAI) in production**, built **ClaimSenseAI**, a local-LLM claims assistant, and use AI-assisted development (GitHub Copilot, Claude, ChatGPT) day to day."
     ],
     "roles": [
       "Full Stack .NET Developer",
@@ -35,21 +35,21 @@
       "suffix": ""
     },
     {
-      "label": "Projects Shipped",
+      "label": "API Endpoints",
       "auto": "none",
-      "value": 3,
-      "suffix": ""
+      "value": 100,
+      "suffix": "+"
+    },
+    {
+      "label": "Insurance Clients",
+      "auto": "none",
+      "value": 5,
+      "suffix": "+"
     },
     {
       "label": "Technologies",
       "auto": "technologies",
       "value": 0,
-      "suffix": ""
-    },
-    {
-      "label": "Insurance Integrations",
-      "auto": "none",
-      "value": 3,
       "suffix": ""
     }
   ],
@@ -374,25 +374,31 @@
       "company": "Rheal Software",
       "period": "May 2022 — Present",
       "type": "Pune, India · Full-time",
-      "highlights": [],
+      "highlights": [
+        "Built and enhanced **100+ REST API endpoints** for claims platforms used by **5+ insurance clients**.",
+        "Resolved **100+ production issues** through root-cause analysis across APIs, Azure services, and databases.",
+        "**Mentored 2 junior developers**, performed code reviews, and joined client calls to gather and clarify requirements."
+      ],
       "projects": [
         {
           "name": "Clear Point Claims — Claims Management System (CMS)",
-          "stack": "ASP.NET Web API 2 · Angular 6 · .NET Framework 4.7.2 · Dapper · SQL Server · Azure",
+          "stack": "ASP.NET Web API 2 · Angular 6 · .NET Framework 4.7.2 · Dapper · SQL Server · Azure · Azure AI",
           "highlights": [
             "Developed end-to-end claim-processing workflows and RESTful APIs for claim intake, notes, tasks, documents, inspections, invoicing, administration, and reporting — with DTOs and Swagger documentation.",
             "Implemented event-driven background processing with **Azure Functions** and **Azure Service Bus** for claim imports, integration messages, report generation, and email/SMS notifications.",
             "Integrated external insurance platforms — **XactAnalysis, Xactimate, and Symbility** — for claim/FNOL imports, estimates, status updates, notes, and documents.",
-            "Built retry and message-redelivery workflows with persisted retry attempts and audit logging, using Azure Blob Storage for payloads and logs to support reprocessing of failed integrations.",
+            "Built retry and message-redelivery workflows with persisted retry attempts and audit logging, using Azure Blob Storage for payloads and logs to support reprocessing of failed integrations — cutting failed imports to **near zero**.",
             "Implemented **JWT authentication** and **tenant-aware RBAC** across user and administrator operations.",
-            "Optimized SQL Server stored procedures using execution plans and indexing for high-volume claim grids, filtering, sorting, and pagination; investigated and fixed production issues across the stack."
+            "Trained a custom **Azure AI Document Intelligence** model on handwritten forms, cutting manual data entry by **~70%**.",
+            "Optimized SQL Server stored procedures using execution plans and indexing for high-volume claim grids, filtering, sorting, and pagination — reducing query time by **~30%**."
           ]
         },
         {
           "name": "Grip — Claim Inspection & Document Management Platform",
-          "stack": "ASP.NET Core Web API (.NET 10) · Angular 21 · EF Core · SQL Server · Azure",
+          "stack": "ASP.NET Core Web API (.NET 10) · Angular 21 · EF Core · SQL Server · Azure · Azure OpenAI",
           "highlights": [
             "Built claim, inspection, document management, and invoicing modules with scalable RESTful APIs and reusable Angular components, reactive forms, and RxJS data flows.",
+            "Used **Azure OpenAI** to analyse claim photos and auto-fill damage details, cutting entry time by **~60%**.",
             "Designed the data-access layer with **EF Core Code First** — entities, relationships, constraints, and migrations.",
             "Engineered high-performance **Azure Functions** that stream large inspection photo collections from Blob Storage into ZIP archives via the Azure SDK, significantly reducing memory consumption.",
             "Automated inspection report and photo-sheet PDFs with **iText 7 and ABCpdf**, plus invoice generation from inspection and estimate data — eliminating manual document preparation.",
@@ -413,6 +419,8 @@
         "Dapper",
         "SQL Server",
         "JWT / RBAC",
+        "Azure AI",
+        "Azure OpenAI",
         "iText 7"
       ]
     }
@@ -421,14 +429,15 @@
     {
       "icon": "📋",
       "title": "Clear Point Claims — CMS",
-      "desc": "Enterprise claims management system covering intake, notes, tasks, documents, inspections, invoicing, and reporting. Event-driven Azure Functions + Service Bus processing, integrations with XactAnalysis, Xactimate, and Symbility, retry/redelivery with audit logging, and tenant-aware JWT + RBAC security.",
+      "desc": "Enterprise claims management system across 9 modules — intake, FNOL, inspections, invoicing, reporting. Integrates XactAnalysis, Xactimate, and Symbility with retries (failed imports cut to near zero), a custom Azure AI Document Intelligence model that cut data entry by ~70%, and SQL tuning that reduced query time by ~30%.",
       "tags": [
         "ASP.NET Web API 2",
         "Angular",
         "Dapper",
         "SQL Server",
         "Azure Functions",
-        "Service Bus"
+        "Service Bus",
+        "Azure AI"
       ],
       "color": "linear-gradient(135deg,#7c3aed,#6366f1)",
       "github": "",
@@ -438,14 +447,14 @@
     {
       "icon": "🔍",
       "title": "Grip — Claim Inspection & Document Platform",
-      "desc": "Inspection, document management, and invoicing platform on .NET 10 and Angular 21. EF Core Code-First data layer, streaming Azure Functions that build ZIP archives of large photo sets straight from Blob Storage, and automated PDF reports and photo sheets with iText 7 and ABCpdf.",
+      "desc": "Inspection, document management, and invoicing platform on .NET 10 and Angular 21. Azure OpenAI analyses claim photos and auto-fills damage details (~60% faster entry); EF Core Code-First data layer; streaming Azure Functions build ZIP archives of large photo sets straight from Blob Storage.",
       "tags": [
         ".NET 10",
         "Angular 21",
         "EF Core",
-        "Azure Blob",
+        "Azure OpenAI",
         "Azure Functions",
-        "iText 7"
+        "Blob Storage"
       ],
       "color": "linear-gradient(135deg,#06b6d4,#0ea5e9)",
       "github": "",
@@ -532,16 +541,16 @@
       "degree": "Master of Computer Applications (MCA)",
       "school": "Sinhgad Institute of Management and Computer Application · Savitribai Phule Pune University",
       "place": "Pune, India",
-      "period": "June 2021 — June 2023",
-      "score": "GPA 8.06 / 10"
+      "period": "Nov 2020 — Oct 2022",
+      "score": "CGPA 8.85 / 10"
     },
     {
       "icon": "📘",
       "degree": "BBA — Computer Application (BBA-CA)",
       "school": "Dada Patil College · Savitribai Phule Pune University",
       "place": "Karjat, India",
-      "period": "June 2018 — June 2021",
-      "score": "GPA 8.70 / 10"
+      "period": "Jun 2017 — Nov 2020",
+      "score": "71.67%"
     }
   ],
   "certifications": [
