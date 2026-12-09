@@ -1,8 +1,14 @@
 # Prasad Suryavanshi — Portfolio
 
 A modern, animated, glassmorphism portfolio site. **Pure static** — plain HTML, CSS and
-JavaScript with **no build step and no server**. It runs by just opening `index.html`,
-and deploys to any free static host by **drag-and-drop (no Git required)**.
+JavaScript with **no build step and no database**. Live at
+**https://ps2000007.github.io/Profile/** (GitHub Pages).
+
+**To update your details, use the web form — no code editing needed:**
+1. Go to **https://app.pagescms.org** (or click *Admin Login* in the site footer).
+2. Sign in with GitHub and open the **Profile** repository.
+3. Edit any section (bio, skills, experience, projects, CV upload …) and click **Save**.
+4. Pages CMS commits the change to GitHub; the live site updates in about a minute.
 
 ---
 
@@ -15,10 +21,13 @@ Upload **all of these together** (keep them in the same folder):
 | `index.html` | The page (open this) |
 | `style.css` | All styling |
 | `app.js` | All animations & logic |
-| `config.js` | **Your content** — edit this to change anything |
+| `loader.js` | Loads `profile.json`, then starts `app.js` |
+| `profile.json` | **Your content** — edited via the Pages CMS form |
+| `config.js` | Technical settings: theme, nav, experience start date |
+| `.pages.yml` | Pages CMS form definition (which fields appear) |
 | `favicon.svg` | Browser tab icon |
 | `robots.txt` | Search-engine hint |
-| `Prasad_Suryavanshi_CV.pdf` | Downloadable résumé (Resume button) |
+| `files/` | Uploads — CV PDF (Resume button), photos |
 
 > Everything else in this folder (`.git`, `.code-review-graph`, this README) is **not**
 > needed on the live site — you can skip it when uploading.
@@ -58,14 +67,18 @@ Pick any one. All are free and give you an HTTPS link in ~1 minute.
 
 ## Editing your content
 
-Open **`config.js`** — everything (name, roles, bio, skills, experience, projects,
-education, certifications, contact details, colors) lives in the `CONFIG` object.
-No other file needs editing for content changes. Save, re-upload, done.
+All content (name, roles, bio, skills, experience, projects, education, certifications,
+contact details) lives in **`profile.json`**. Edit it through **Pages CMS** (see top),
+or by hand in `profile.json` if you prefer.
 
-- **Contact form** delivers via WhatsApp or Email (visitor picks). Change where it goes
-  by editing `personal.phone` and `personal.email` in `config.js`.
-- **Resume button** opens `Prasad_Suryavanshi_CV.pdf` in a new tab. To swap the file,
-  replace it (keep the same name) or update `personal.resume`.
+- **Experience is automatic.** It's counted from `CAREER_START` (May 2022) in
+  `config.js` and grows each month. Write `{experience}` in any text to insert it
+  (e.g. "4 years 7 months"); the hero stat set to *Auto: experience* shows "4y 7m".
+- **Bold text:** wrap words in `**double asterisks**` in the bio and bullet points.
+- **Contact form** delivers via WhatsApp or Email (visitor picks), using
+  `personal.phone` and `personal.email`.
+- **Resume button:** upload a new PDF in the *Resume / CV* field of the form.
+- **Theme colors / nav links** stay in `config.js` (not in the form).
 
 ---
 
@@ -75,12 +88,11 @@ No other file needs editing for content changes. Save, re-upload, done.
 uses the bundled `server.js`) and opens the site in your browser at
 `http://localhost:3000`. Keep the window open; press **Ctrl+C** to stop.
 
-- Needs Node.js installed (already set up here). If Node isn't found, `host.bat`
-  falls back to opening `index.html` directly.
+- Needs Node.js installed (already set up here).
 - Prefer no auto-open? Run `set NO_OPEN=1` before `node server.js`.
 
-You can also just double-click `index.html`, but the local server is closer to how it
-behaves once hosted (correct file types, clean paths).
+Double-clicking `index.html` directly **won't load your content** — browsers block
+reading `profile.json` from a `file://` page. Always use `host.bat` for local preview.
 
 > Note: `host.bat` / `server.js` are only for **running it on your own computer**. They
 > are **not needed** on the live site — for the internet, use the drag-and-drop hosts above.

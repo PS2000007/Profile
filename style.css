@@ -1539,6 +1539,8 @@ button { cursor: none; }
   background-clip: text;
 }
 .footer__copy { font-size: .8rem; color: var(--text-dim); }
+.footer__admin { color: inherit; opacity: .55; text-decoration: none; transition: opacity .2s; }
+.footer__admin:hover { opacity: 1; text-decoration: underline; }
 .footer__socials { display: flex; gap: 10px; }
 .footer__socials a {
   width: 38px; height: 38px;

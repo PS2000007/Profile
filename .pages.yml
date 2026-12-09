@@ -1,0 +1,228 @@
+# ─────────────────────────────────────────────────────────────
+#  Pages CMS configuration  —  https://pagescms.org/docs/
+#  Log in at https://app.pagescms.org with GitHub, open the
+#  "Profile" repo, and edit everything in profile.json via forms.
+#  Every Save is a commit; GitHub Pages redeploys in ~1 minute.
+# ─────────────────────────────────────────────────────────────
+
+# Uploads (CV PDF, profile photo) go into the files/ folder
+media:
+  input: files
+  output: /files
+  extensions: [pdf, jpg, jpeg, png, webp, svg]
+
+# Keep any keys in profile.json that aren't described below
+settings:
+  content:
+    merge: true
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: profile.json
+    format: json
+    fields:
+
+      # ── PERSONAL ──────────────────────────────────────────
+      - name: personal
+        label: Personal info
+        type: object
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: nameShort, label: Initials (logo), type: string }
+          - { name: title, label: Title / role line, type: string }
+          - name: tagline
+            label: Tagline
+            type: text
+            description: 'Shown under your name. Write `{experience}` to insert your auto-calculated experience (e.g. "4 years 7 months").'
+          - name: bio
+            label: About me (paragraphs)
+            type: text
+            list: true
+            description: 'One item per paragraph. Wrap words in `**double asterisks**` for bold. `{experience}` inserts your experience.'
+          - name: roles
+            label: Rotating roles (typewriter)
+            type: string
+            list: true
+          - { name: email, label: Email, type: string }
+          - name: phone
+            label: Phone
+            type: string
+            description: 'Also used for the WhatsApp button on the contact form. Include country code, e.g. +91 …'
+          - { name: location, label: Location, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - { name: github, label: GitHub URL, type: string }
+          - { name: twitter, label: Twitter / X URL (blank to hide), type: string }
+          - { name: website, label: Website URL, type: string }
+          - name: resume
+            label: Resume / CV (PDF)
+            type: file
+            description: 'Upload a new PDF to replace the one behind the "Resume" button.'
+            options:
+              extensions: [pdf]
+          - name: avatar
+            label: Profile photo
+            type: image
+            description: 'Leave empty to show the default illustration.'
+
+      # ── HERO STATS ────────────────────────────────────────
+      - name: stats
+        label: Hero stats (counters)
+        type: object
+        list:
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+        fields:
+          - { name: label, label: Label, type: string }
+          - name: auto
+            label: Value source
+            type: select
+            description: '"Auto: experience" counts from your start date; "Auto: technologies" counts the tech badges. Otherwise the number below is used.'
+            default: none
+            options:
+              values:
+                - { value: none, label: Use the number below }
+                - { value: experience, label: 'Auto: experience (e.g. 4y 7m)' }
+                - { value: technologies, label: 'Auto: number of tech badges' }
+          - { name: value, label: Number, type: number }
+          - { name: suffix, label: Suffix (e.g. +), type: string }
+
+      # ── ABOUT TAGS ────────────────────────────────────────
+      - name: aboutTags
+        label: About section tags
+        type: string
+        list: true
+
+      # ── SKILLS ────────────────────────────────────────────
+      - name: skillCategories
+        label: Skill categories
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.icon} {fields.title}'
+        fields:
+          - { name: icon, label: Icon (emoji), type: string }
+          - { name: title, label: Category title, type: string }
+          - name: skills
+            label: Skills
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.name} — {fields.level}%'
+            fields:
+              - { name: name, label: Skill, type: string }
+              - name: level
+                label: Level (0–100)
+                type: number
+                options: { min: 0, max: 100 }
+              - name: color
+                label: Bar color
+                type: string
+                description: 'Any CSS color (e.g. #60a5fa) or `accent` / `accent2`.'
+
+      - name: techBadges
+        label: Tech badges (scrolling row)
+        type: string
+        list: true
+
+      # ── EXPERIENCE ────────────────────────────────────────
+      - name: experience
+        label: Work experience
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.role} @ {fields.company}'
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: company, label: Company, type: string }
+          - { name: period, label: Period (e.g. May 2022 — Present), type: string }
+          - { name: type, label: Location · type, type: string }
+          - name: highlights
+            label: General highlights
+            type: text
+            list: true
+            description: 'Optional bullets shown above the projects. `**bold**` supported.'
+          - name: projects
+            label: Projects at this job
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.name}'
+            fields:
+              - { name: name, label: Project name, type: string }
+              - { name: stack, label: Tech stack line, type: string }
+              - name: highlights
+                label: Bullets
+                type: text
+                list: true
+                description: '`**bold**` supported.'
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+
+      # ── PROJECTS ──────────────────────────────────────────
+      - name: projects
+        label: Projects
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.icon} {fields.title}'
+        fields:
+          - { name: icon, label: Icon (emoji), type: string }
+          - { name: title, label: Title, type: string }
+          - { name: desc, label: Description, type: text }
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: color
+            label: Card color
+            type: string
+            description: 'CSS color or gradient, e.g. `linear-gradient(135deg,#7c3aed,#6366f1)`.'
+          - { name: github, label: GitHub link (blank to hide), type: string }
+          - { name: live, label: Live demo link (blank to hide), type: string }
+          - name: featured
+            label: Featured (large card at top)
+            type: boolean
+            description: 'Off = shown in the smaller "Academic & Personal Projects" grid.'
+
+      # ── EDUCATION ─────────────────────────────────────────
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.degree}'
+        fields:
+          - { name: icon, label: Icon (emoji), type: string }
+          - { name: degree, label: Degree, type: string }
+          - { name: school, label: School / University, type: string }
+          - { name: place, label: Place, type: string }
+          - { name: period, label: Period, type: string }
+          - { name: score, label: Score (GPA / %), type: string }
+
+      # ── CERTIFICATIONS ────────────────────────────────────
+      - name: certifications
+        label: Certifications
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}'
+        fields:
+          - { name: badge, label: Badge (emoji), type: string }
+          - { name: code, label: Code (e.g. AZ-900), type: string }
+          - { name: title, label: Title, type: string }
+          - { name: org, label: Issued by, type: string }
+          - { name: year, label: Year / status, type: string }
+          - { name: color, label: Accent color, type: string }

@@ -1321,6 +1321,14 @@ function buildFooter() {
     const a = mk('a'); a.href = s.href; a.target = '_blank'; a.textContent = s.label;
     socials.appendChild(a);
   });
+
+  // Subtle link to the Pages CMS editor (login is via GitHub)
+  if (C.adminUrl) {
+    const admin = mk('a', 'footer__admin');
+    admin.href = C.adminUrl; admin.target = '_blank'; admin.rel = 'noopener noreferrer';
+    admin.textContent = 'Admin Login';
+    $('footerCopy').append(' · ', admin);
+  }
 }
 
 /* smooth anchor scroll — native, no plugin needed */
@@ -1339,7 +1347,7 @@ document.addEventListener('click', e => {
 /* ════════════════════════════════════════════════════
    18. BOOT
 ════════════════════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', () => {
+function boot() {
   buildNav();
   buildHero();
   buildAbout();
@@ -1365,4 +1373,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initOrbit();
     initPreloader(animateHeroEntrance);   // reveal the hero once the curtain lifts
   });
-});
+}
+
+// app.js is injected by loader.js after profile.json loads, which can be
+// after DOMContentLoaded has already fired — so run immediately if needed.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
