@@ -6,6 +6,25 @@
  * ╚══════════════════════════════════════════════════════════╝
  */
 
+/* ── EXPERIENCE (auto-calculated) ───────────────────────────
+ |  Total experience is computed from this start date on every
+ |  page load, so it increases by itself each month.
+ |  month is 1-based (5 = May).
+ ─────────────────────────────────────────────────────────── */
+const CAREER_START = { year: 2022, month: 5 };
+
+const EXP = (() => {
+  const now = new Date();
+  const total = Math.max(0,
+    (now.getFullYear() - CAREER_START.year) * 12 + (now.getMonth() + 1 - CAREER_START.month));
+  const years = Math.floor(total / 12), months = total % 12;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  return {
+    years, months, totalMonths: total,
+    text: months ? `${plural(years, 'year')} ${plural(months, 'month')}` : plural(years, 'year'),
+  };
+})();
+
 const CONFIG = {
 
   /* ── CONTACT DELIVERY ───────────────────────────────────────
@@ -33,9 +52,9 @@ const CONFIG = {
     name:       'Prasad Suryavanshi',
     nameShort:  'PS',
     title:      'Full Stack Developer · .NET · Azure · Angular',
-    tagline:    'Full Stack Developer with 4.6+ years building secure RESTful APIs, responsive Angular SPAs, and event-driven Azure cloud services for enterprise insurance-claims platforms.',
+    tagline:    `Full Stack Developer with ${EXP.text} of experience building secure RESTful APIs, responsive Angular SPAs, and event-driven Azure cloud services for enterprise insurance-claims platforms.`,
     bio: [
-      'I\'m a <strong>Full Stack Developer</strong> with <strong>4.6+ years</strong> of professional experience designing, developing, and deploying enterprise web applications using <strong>C#, .NET, Angular, SQL Server</strong>, and <strong>Microsoft Azure</strong>.',
+      `I'm a <strong>Full Stack Developer</strong> with <strong>${EXP.text}</strong> of professional experience designing, developing, and deploying enterprise web applications using <strong>C#, .NET, Angular, SQL Server</strong>, and <strong>Microsoft Azure</strong>.`,
       'I build secure <strong>RESTful Web APIs</strong>, responsive single-page applications, and <strong>event-driven cloud services</strong> with Azure Functions and Service Bus — following <strong>SOLID principles</strong>, design patterns, and clean, layered architecture. My toolkit spans Entity Framework Core, Dapper, Azure Blob Storage, JWT/RBAC security, and SQL performance tuning.',
       'I work across the full delivery lifecycle — <strong>requirement analysis, development, code review, unit testing, deployment</strong>, and <strong>production support</strong> — and use <strong>AI-assisted development</strong> (GitHub Copilot, Claude, ChatGPT) for refactoring and test scaffolding.',
     ],
@@ -56,7 +75,7 @@ const CONFIG = {
     github:   'https://github.com/PS2000007',
     twitter:  '',               // leave blank to hide
     website:  'https://ps2000007.github.io/Profile',
-    resume:   'Prasad_Suryavanshi_Resume.pdf',  // drop the PDF in this folder to enable download
+    resume:   'Prasad_Suryavanshi_CV.pdf',
     // Avatar: use a URL to a photo, or leave '' for the SVG placeholder
     avatar:   '',
   },
@@ -65,7 +84,7 @@ const CONFIG = {
   /* value may be a decimal; suffix is appended after the count-up.
      value 'auto' on Technologies = number of entries in techBadges below */
   stats: [
-    { label: 'Years Experience',   value: 4.6,    suffix: '+' },
+    { label: 'Experience',         value: EXP.years, suffix: EXP.months ? `y ${EXP.months}m` : "y" },  // auto from CAREER_START
     { label: 'Projects Shipped',   value: 3,      suffix: ''  },
     { label: 'Technologies',       value: 'auto', suffix: ''  },
     { label: 'Insurance Integrations', value: 3,  suffix: ''  },
@@ -106,6 +125,7 @@ const CONFIG = {
         { name: 'Azure Blob Storage',        level: 88, color: 'accent2' },
         { name: 'Azure App Service',         level: 80, color: 'accent2' },
         { name: 'Microsoft Graph API',       level: 76, color: 'accent2' },
+        { name: 'Azure SQL Database',        level: 82, color: 'accent2' },
       ],
     },
     {
@@ -115,6 +135,7 @@ const CONFIG = {
         { name: 'SQL Server / T-SQL',        level: 90, color: '#34d399' },
         { name: 'Stored Procedures',         level: 88, color: '#34d399' },
         { name: 'Execution Plans & Indexing', level: 84, color: '#34d399' },
+        { name: 'Database Design',           level: 85, color: '#34d399' },
         { name: 'EF Core Migrations',        level: 86, color: '#34d399' },
         { name: 'iText 7 · ABCpdf · Telerik', level: 82, color: '#34d399' },
       ],
@@ -126,6 +147,7 @@ const CONFIG = {
         { name: 'Clean / N-Tier Architecture', level: 87, color: '#f59e0b' },
         { name: 'Repository & Unit of Work', level: 88, color: '#f59e0b' },
         { name: 'Microservices · Modular Monolith', level: 78, color: '#f59e0b' },
+        { name: 'Event-Driven Architecture', level: 85, color: '#f59e0b' },
         { name: 'JWT · RBAC',                level: 88, color: '#f59e0b' },
         { name: 'OAuth 2.0',                 level: 76, color: '#f59e0b' },
       ],
@@ -141,6 +163,17 @@ const CONFIG = {
         { name: 'Azure DevOps · CI/CD · Docker', level: 70, color: 'accent' },
       ],
     },
+    {
+      icon:  '🤖',
+      title: 'AI & LLMs',
+      skills: [
+        { name: 'Azure AI Document Intelligence', level: 84, color: '#e879f9' },
+        { name: 'Azure OpenAI',              level: 82, color: '#e879f9' },
+        { name: 'Ollama · Qwen (Local LLM)', level: 78, color: '#e879f9' },
+        { name: 'RAG',                       level: 76, color: '#e879f9' },
+        { name: 'Text-to-SQL',               level: 78, color: '#e879f9' },
+      ],
+    },
   ],
 
   /* ── TECH BADGES (pill row) ─────────────────────────────── */
@@ -148,8 +181,9 @@ const CONFIG = {
     'C#', '.NET', '.NET Framework', 'ASP.NET Core Web API', 'ASP.NET Web API', 'EF Core', 'Dapper', 'LINQ',
     'Angular', 'TypeScript', 'RxJS', 'HTML', 'CSS', 'SCSS',
     'SQL Server', 'T-SQL', 'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage',
-    'Azure App Service', 'Microsoft Graph API', 'Azure Form Recognizer',
-    'JWT', 'RBAC', 'OAuth 2.0', 'Clean Architecture', 'Microservices', 'Repository Pattern',
+    'Azure App Service', 'Azure SQL Database', 'Microsoft Graph API',
+    'Azure AI Document Intelligence', 'Azure OpenAI', 'Ollama', 'Qwen', 'RAG', 'Text-to-SQL',
+    'JWT', 'RBAC', 'OAuth 2.0', 'Clean Architecture', 'Microservices', 'Event-Driven', 'SOLID', 'Repository Pattern',
     'iText 7', 'ABCpdf', 'Telerik Reporting', 'Git', 'GitHub', 'Azure DevOps', 'Docker',
     'Visual Studio', 'VS Code', 'Source Tree', 'Postman', 'Swagger', 'SSMS', 'JIRA', 'Service Bus Explorer',
     'GitHub Copilot', 'Claude', 'ChatGPT',
@@ -189,15 +223,6 @@ const CONFIG = {
             'Optimized EF Core LINQ queries and API payloads to handle large claim records and extensive photo collections efficiently.',
           ],
         },
-        {
-          name: 'Party Space Management System — Venue Booking & Event Scheduling',
-          stack: 'ASP.NET Core Web API · EF Core · Angular · SQL Server',
-          highlights: [
-            'Delivered RESTful APIs for booking management, real-time availability checking, user registration, and payment history.',
-            'Applied <strong>Repository and Unit of Work</strong> patterns with DI; managed migrations, data seeding, and transactions for data consistency.',
-            'Improved API response times by tuning EF Core change tracking and loading strategies (AsNoTracking, eager vs. lazy loading).',
-          ],
-        },
       ],
       tags: ['C#', '.NET 10', 'ASP.NET Core', 'Web API 2', 'Angular', 'Azure Functions', 'Service Bus', 'Blob Storage', 'EF Core', 'Dapper', 'SQL Server', 'JWT / RBAC', 'iText 7'],
     },
@@ -227,12 +252,12 @@ const CONFIG = {
       featured: true,
     },
     {
-      icon:    '🎉',
-      title:   'Party Space Management System',
-      desc:    'Venue booking and event scheduling platform with real-time availability checks, user registration, and payment history. Repository and Unit of Work patterns with DI, EF Core migrations, seeding, and transactions; faster API responses through AsNoTracking and tuned loading strategies.',
-      tags:    ['ASP.NET Core', 'Angular', 'EF Core', 'SQL Server', 'Repository / UoW', 'LINQ'],
-      color:   'linear-gradient(135deg,#f59e0b,#f97316)',
-      github:  '',
+      icon:    '🤖',
+      title:   'ClaimSenseAI — AI Claims Assistant',
+      desc:    'Personal project: upload claim PDFs and ask questions in plain English, answered by a local Qwen LLM via Ollama. The LLM is connected to a claims database, turning questions into queries over live claim data — and runs entirely on a local model with no external AI API, keeping claim documents private.',
+      tags:    ['Ollama', 'Qwen', 'RAG', 'Text-to-SQL', 'Local LLM', 'SQL Server'],
+      color:   'linear-gradient(135deg,#d946ef,#8b5cf6)',
+      github:  'https://github.com/PS2000007/ClaimSenseAI',
       live:    '',
       featured: true,
     },
@@ -331,7 +356,7 @@ const CONFIG = {
     'RESTful APIs', 'Event-Driven Architecture', 'Clean Architecture',
     'SOLID & Design Patterns', 'Repository & UoW', 'JWT & RBAC',
     'Azure Functions', 'Service Bus', 'Blob Storage', 'EF Core', 'Dapper',
-    'SQL Performance Tuning', 'Third-Party Integrations', 'Production Support',
+    'SQL Performance Tuning', 'Third-Party Integrations', 'Production Support', 'Azure OpenAI', 'Local LLMs / RAG',
     'Agile / Scrum', 'AI-Assisted Dev',
   ],
 

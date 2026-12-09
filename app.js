@@ -356,7 +356,7 @@ function initCounters() {
         const decimals = (el.dataset.target.split('.')[1] || '').length;
         gsap.to({ val: 0 }, {
           val: target, duration: 2, ease: 'power2.out',
-          onUpdate: function() { el.textContent = this.targets()[0].val.toFixed(decimals); },
+          onUpdate: function() { el.textContent = this.targets()[0].val.toFixed(decimals) + suffix; },
           onComplete: () => { el.textContent = target + suffix; }
         });
       });

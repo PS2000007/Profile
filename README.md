@@ -18,7 +18,7 @@ Upload **all of these together** (keep them in the same folder):
 | `config.js` | **Your content** — edit this to change anything |
 | `favicon.svg` | Browser tab icon |
 | `robots.txt` | Search-engine hint |
-| `Prasad_Suryavanshi_Resume.pdf` | Downloadable résumé (Resume button) |
+| `Prasad_Suryavanshi_CV.pdf` | Downloadable résumé (Resume button) |
 
 > Everything else in this folder (`.git`, `.code-review-graph`, this README) is **not**
 > needed on the live site — you can skip it when uploading.
@@ -64,7 +64,7 @@ No other file needs editing for content changes. Save, re-upload, done.
 
 - **Contact form** delivers via WhatsApp or Email (visitor picks). Change where it goes
   by editing `personal.phone` and `personal.email` in `config.js`.
-- **Resume button** opens `Prasad_Suryavanshi_Resume.pdf` in a new tab. To swap the file,
+- **Resume button** opens `Prasad_Suryavanshi_CV.pdf` in a new tab. To swap the file,
   replace it (keep the same name) or update `personal.resume`.
 
 ---
