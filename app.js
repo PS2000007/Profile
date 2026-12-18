@@ -243,6 +243,23 @@ function st(els, from, to, triggerEl) {
   });
 }
 
+/* Card groups reveal row by row as each row scrolls into view,
+   instead of the whole group firing off the first card's position. */
+function revealBatch(sel, from, to) {
+  const els = qsa(sel);
+  if (!els.length) return;
+  gsap.set(els, from);
+  ScrollTrigger.batch(els, {
+    start: 'top 90%',
+    once: true,
+    onEnter: batch => gsap.to(batch, {
+      ...to,
+      overwrite: 'auto',
+      onComplete: () => gsap.set(batch, { transformOrigin: '50% 50%' }),
+    }),
+  });
+}
+
 function initScrollReveal() {
 
   // Section labels
@@ -274,8 +291,7 @@ function initScrollReveal() {
     { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
 
   // Skill groups — rise & tilt up in 3D
-  const skillGroups = qsa('.skill-group');
-  if (skillGroups.length) st(skillGroups,
+  revealBatch('.skill-group',
     { y: 70, opacity: 0, rotationX: -24, transformPerspective: 900, transformOrigin: '50% 100%' },
     { y: 0,  opacity: 1, rotationX: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' });
 
@@ -286,25 +302,35 @@ function initScrollReveal() {
       { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }));
 
   // Featured project cards — rise & tilt up in 3D
-  const featuredCards = qsa('.project-card');
-  if (featuredCards.length) st(featuredCards,
+  revealBatch('.projects__featured .project-card',
     { y: 80, opacity: 0, rotationX: -20, transformPerspective: 1000, transformOrigin: '50% 100%' },
     { y: 0,  opacity: 1, rotationX: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
 
+  // AI impact cards — slide in from opposite sides
+  qsa('.ai-impact').forEach((card, i) =>
+    st(card,
+      { x: i % 2 === 0 ? -50 : 50, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }));
+
+  // AI showcase card — rise in, then its pipeline steps cascade
+  revealBatch('.ai-card',
+    { y: 60, opacity: 0, scale: 0.97 },
+    { y: 0,  opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
+  const flowSteps = qsa('.ai-flow__step');
+  if (flowSteps.length) st(flowSteps,
+    { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.12, delay: 0.3, ease: 'power2.out' });
+
   // Small project cards
-  const smallCards = qsa('.project-small');
-  if (smallCards.length) st(smallCards,
+  revealBatch('.project-small',
     { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power2.out' });
 
   // Education cards — swing in on the Y axis
-  const eduCards = qsa('.edu-card');
-  if (eduCards.length) st(eduCards,
+  revealBatch('.edu-card',
     { y: 50, opacity: 0, rotationY: -18, transformPerspective: 1000, transformOrigin: '0% 50%' },
     { y: 0,  opacity: 1, rotationY: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out' });
 
   // Cert cards — flip in on the Y axis
-  const certCards = qsa('.cert-card');
-  if (certCards.length) st(certCards,
+  revealBatch('.cert-card',
     { opacity: 0, rotationY: -55, scale: 0.9, transformPerspective: 800, transformOrigin: '50% 50%' },
     { opacity: 1, rotationY: 0, scale: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
 
@@ -324,17 +350,30 @@ function initScrollReveal() {
    8. SKILL BARS — ScrollTrigger animate width
 ════════════════════════════════════════════════════ */
 function initSkillBars() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    qsa('.skill-item').forEach(item => {
+      const lvl = qs('.skill-item__fill', item).dataset.level;
+      qs('.skill-item__fill', item).style.width = lvl + '%';
+      qs('.skill-item__pct', item).textContent = lvl + '%';
+    });
+    return;
+  }
   qsa('.skill-group').forEach(group => {
     ScrollTrigger.create({
       trigger: group,
       start: 'top 78%',
       once: true,
       onEnter: () => {
-        qsa('.skill-item__fill', group).forEach((fill, i) => {
-          gsap.fromTo(fill,
-            { width: '0%' },
-            { width: fill.dataset.level + '%', duration: 1.2, delay: i * 0.09, ease: 'power2.out' }
-          );
+        // bar fill and its percentage count up together, row by row
+        qsa('.skill-item', group).forEach((item, i) => {
+          const fill = qs('.skill-item__fill', item);
+          const pct  = qs('.skill-item__pct', item);
+          const level = +fill.dataset.level;
+          const opts = { duration: 1.2, delay: i * 0.09, ease: 'power2.out' };
+          gsap.fromTo(fill, { width: '0%' }, { width: level + '%', ...opts });
+          const n = { v: 0 };
+          gsap.to(n, { v: level, ...opts,
+            onUpdate: () => { pct.textContent = Math.round(n.v) + '%'; } });
         });
       }
     });
@@ -372,12 +411,13 @@ function initHoverAnimations() {
   // Project cards
   qsa('.project-card').forEach(card => {
     const yTo = gsap.quickTo(card, 'y', { duration: 0.4, ease: 'back.out(2)' });
-    card.addEventListener('mouseenter', () => yTo(-10));
+    const lift = card.classList.contains('ai-card') ? -6 : -10;
+    card.addEventListener('mouseenter', () => yTo(lift));
     card.addEventListener('mouseleave', () => yTo(0));
   });
 
   // Small project, cert & education cards
-  qsa('.project-small, .cert-card, .edu-card').forEach(card => {
+  qsa('.project-small, .cert-card, .edu-card, .ai-impact').forEach(card => {
     const yTo = gsap.quickTo(card, 'y', { duration: 0.35, ease: 'back.out(2)' });
     card.addEventListener('mouseenter', () => yTo(-6));
     card.addEventListener('mouseleave', () => yTo(0));
@@ -490,13 +530,9 @@ function initParallax() {
 
   // (avatar mouse parallax handled in 3D by initAvatar3D)
 
-  // Subtle section title parallax
-  qsa('.section__title').forEach(el => {
-    gsap.to(el, {
-      y: -20, ease: 'none',
-      scrollTrigger: { trigger: el.closest('.section'), start: 'top bottom', end: 'bottom top', scrub: 1.5 }
-    });
-  });
+  // (No section-title parallax: it tweened the same `y` as the title's
+  //  reveal, captured the reveal's +40px start, and left titles sitting
+  //  on top of their subtitles while scrolling — worst on mobile.)
 }
 
 /* ════════════════════════════════════════════════════
@@ -522,7 +558,7 @@ function initMagnetic() {
 ════════════════════════════════════════════════════ */
 function initSpotlight() {
   if (matchMedia('(hover: none)').matches) return;
-  qsa('.skill-group, .project-card, .cert-card, .edu-card, .timeline__card').forEach(card => {
+  qsa('.skill-group, .project-card, .cert-card, .edu-card, .timeline__card, .ai-impact').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -967,6 +1003,7 @@ function buildNav() {
   resumeBtn.href = C.personal.resume;
   resumeBtn.target = '_blank';
   resumeBtn.rel = 'noopener noreferrer';
+  resumeBtn.setAttribute('download', 'Prasad_Suryavanshi_Resume.pdf');
 }
 
 /* ════════════════════════════════════════════════════
@@ -1007,28 +1044,28 @@ function buildNav() {
 const ORBIT_DUR = 70;
 const ORBIT_RINGS = [
   { frac: 0.97, dur: ORBIT_DUR, dir: 1, ringColor: '#a78bfa', chips: [   // .NET / data — also the only ring shown on mobile
-    { t: 'EF Core',   c: '#a78bfa', full: 'Entity Framework Core' },
-    { t: 'Code-1st',  c: '#c4b5fd', full: 'Code-First Migrations' },
-    { t: 'DB-1st',    c: '#93c5fd', full: 'Database-First Approach' },
-    { t: 'LINQ',      c: '#a78bfa', full: 'LINQ' },
-    { t: 'Dapper',    c: '#93c5fd', full: 'Dapper Micro-ORM' },
+    { t: 'C#',        c: '#a78bfa', full: 'C#' },
+    { t: '.NET',      c: '#c4b5fd', full: '.NET 10 / .NET Core' },
+    { t: 'ASP.NET',   c: '#93c5fd', full: 'ASP.NET Core Web API' },
     { t: 'Angular',   c: '#f87171', full: 'Angular' },
+    { t: 'Azure',     c: '#38bdf8', full: 'Microsoft Azure' },
+    { t: 'SQL',       c: '#93c5fd', full: 'SQL Server' },
   ]},
   { frac: 1.30, dur: ORBIT_DUR, dir: 1, ringColor: '#22d3ee', phase: Math.PI / 9, chips: [   // Azure / messaging
-    { t: 'Blob',      c: '#22d3ee', full: 'Azure Blob Storage' },
     { t: 'Azure Fn',  c: '#34d399', full: 'Azure Functions' },
     { t: 'Svc Bus',   c: '#22d3ee', full: 'Azure Service Bus' },
-    { t: 'HTTP',      c: '#5eead4', full: 'HTTP Trigger' },
-    { t: 'Timer',     c: '#34d399', full: 'Timer Trigger' },
-    { t: 'App Svc',   c: '#5eead4', full: 'Azure App Services' },
+    { t: 'EF Core',   c: '#5eead4', full: 'Entity Framework Core' },
+    { t: 'OpenAI',    c: '#34d399', full: 'Azure OpenAI' },
+    { t: 'Doc AI',    c: '#22d3ee', full: 'Azure AI Document Intelligence' },
+    { t: 'TS',        c: '#5eead4', full: 'TypeScript' },
   ]},
   { frac: 1.35, dur: ORBIT_DUR, dir: 1, ringColor: '#f59e0b', phase: 2 * Math.PI / 9, chips: [   // architecture / tooling
-    { t: 'SOLID',     c: '#f59e0b', full: 'SOLID Principles' },
-    { t: 'Repo',      c: '#fbbf24', full: 'Repository Pattern' },
-    { t: 'UoW',       c: '#fb923c', full: 'Unit of Work' },
+    { t: 'RAG',       c: '#f59e0b', full: 'Retrieval-Augmented Generation' },
+    { t: 'LLM',       c: '#fbbf24', full: 'Large Language Models' },
+    { t: 'MCP',       c: '#fb923c', full: 'Model Context Protocol' },
     { t: 'JWT',       c: '#f472b6', full: 'JWT & RBAC Security' },
-    { t: 'DI',        c: '#fbbf24', full: 'Dependency Injection' },
-    { t: 'CI/CD',     c: '#fb923c', full: 'CI/CD Pipelines' },
+    { t: 'SOLID',     c: '#fbbf24', full: 'SOLID Principles' },
+    { t: 'REST',      c: '#fb923c', full: 'RESTful APIs' },
   ]},
 ];
 let ORBIT_ITEMS = [];
@@ -1119,7 +1156,7 @@ function buildHero() {
   $('heroTagline').textContent = C.personal.tagline;
   const core = $('avatarImg');
   core.innerHTML = C.personal.avatar
-    ? `<img src="${C.personal.avatar}" alt="${C.personal.name}" style="width:100%;height:100%;object-fit:cover;">`
+    ? `<img src="${C.personal.avatar}" alt="${C.personal.name}" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;">`
     : `<svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="22" fill="var(--accent)" opacity=".7"/><ellipse cx="50" cy="88" rx="34" ry="24" fill="var(--accent)" opacity=".7"/></svg>`;
 
   buildOrbit($('avatarOrbit'));
@@ -1166,14 +1203,15 @@ function buildSkills() {
         <span class="skill-group__title">${cat.title}</span>
       </div>
       ${cat.skills.map(s => {
-        const c = s.color === 'accent' ? 'var(--accent)' : s.color === 'accent2' ? 'var(--accent-2)' : s.color;
-        return `<div class="skill-item">
+        // Bars need a real hex so the gradient can add alpha — theme keywords map to readable tints
+        const c = s.color === 'accent' ? '#a78bfa' : s.color === 'accent2' ? '#22d3ee' : s.color;
+        return `<div class="skill-item" style="--skill:${c}">
           <div class="skill-item__info">
             <span class="skill-item__name">${s.name}</span>
-            <span class="skill-item__pct" style="color:${c}">${s.level}%</span>
+            <span class="skill-item__pct" data-level="${s.level}">0%</span>
           </div>
           <div class="skill-item__track">
-            <div class="skill-item__fill" data-level="${s.level}" style="background:linear-gradient(90deg,${c},${c}aa)"></div>
+            <div class="skill-item__fill" data-level="${s.level}" style="background:linear-gradient(90deg,${c}55,${c})"></div>
           </div>
         </div>`;
       }).join('')}`;
@@ -1212,6 +1250,54 @@ function buildExperience() {
       </div>`;
     tl.appendChild(item);
   });
+}
+
+function buildAI() {
+  const ai = C.ai;
+  if (!ai) return;
+
+  const impactEl = $('aiImpact');
+  (ai.impact || []).forEach(m => {
+    const card = mk('div', 'ai-impact');
+    card.style.setProperty('--bar', m.color);
+    card.innerHTML = `
+      <div class="ai-impact__num gradient-text">${m.value}</div>
+      <div>
+        <h3 class="ai-impact__title">${m.title}</h3>
+        <p class="ai-impact__desc">${m.desc}</p>
+        <p class="ai-impact__meta">${m.meta}</p>
+      </div>`;
+    impactEl.appendChild(card);
+  });
+
+  const p = ai.project;
+  if (!p) return;
+  const card = mk('div', 'project-card ai-card');
+  card.innerHTML = `
+    <div class="project-card__bar" style="background:linear-gradient(90deg,var(--accent),var(--accent-2))"></div>
+    <div class="ai-card__body">
+      <div>
+        <div class="project-card__top">
+          <span class="project-card__icon">${p.icon}</span>
+          <div class="project-card__links">
+            ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer" aria-label="View code on GitHub">${GH_ICON}</a>` : ''}
+          </div>
+        </div>
+        <p class="ai-card__kicker">${p.kicker}</p>
+        <h3 class="ai-card__title">${p.title}</h3>
+        <p class="ai-card__lead">${p.lead}</p>
+        <ul class="timeline__list">${p.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+        <div class="project-card__tech">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        ${p.github ? `<div class="ai-card__actions"><a class="btn btn--outline" href="${p.github}" target="_blank" rel="noopener noreferrer">View code on GitHub</a></div>` : ''}
+      </div>
+      <div class="ai-card__side">
+        <p class="ai-flow__label">How it works</p>
+        <ol class="ai-flow">
+          ${p.flow.map((f, i) => `<li class="ai-flow__step"><span class="ai-flow__n">${i + 1}</span><span>${f}</span></li>`).join('')}
+        </ol>
+      </div>
+    </div>`;
+  $('aiShowcase').appendChild(card);
 }
 
 function buildProjects() {
@@ -1345,6 +1431,7 @@ document.addEventListener('DOMContentLoaded', () => {
   buildAbout();
   buildSkills();
   buildExperience();
+  buildAI();
   buildProjects();
   buildEducation();
   buildCerts();
