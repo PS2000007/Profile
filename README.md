@@ -67,13 +67,14 @@ Pick any one. All are free and give you an HTTPS link in ~1 minute.
 
 ## Editing your content
 
-All content (name, roles, bio, skills, experience, projects, education, certifications,
-contact details) lives in **`profile.json`**. Edit it through **Pages CMS** (see top),
+All content (name, roles, bio, skills, experience, AI section, projects, education,
+certifications, contact details) lives in **`profile.json`**. Edit it through **Pages CMS** (see top),
 or by hand in `profile.json` if you prefer.
 
 - **Experience is automatic.** It's counted from `CAREER_START` (May 2022) in
-  `config.js` and grows each month. Write `{experience}` in any text to insert it
-  (e.g. "4 years 7 months"); the hero stat set to *Auto: experience* shows "4y 7m".
+  `config.js` and grows by itself. In any text write `{years}` for e.g. "4.6+"
+  or `{experience}` for e.g. "4 years 7 months"; the hero stat set to
+  *Auto: experience* shows "4.6+" (and "5+" from 1 May 2027).
 - **Bold text:** wrap words in `**double asterisks**` in the bio and bullet points.
 - **Contact form** delivers via WhatsApp or Email (visitor picks), using
   `personal.phone` and `personal.email`.

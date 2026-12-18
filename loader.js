@@ -4,6 +4,7 @@
  *
  * Text conventions inside profile.json:
  *   **bold**       → <strong>bold</strong>   (bio, highlights)
+ *   {years}        → e.g. "4.6+"              (anywhere)
  *   {experience}   → e.g. "4 years 7 months"  (anywhere)
  */
 (function loadProfile() {
@@ -15,7 +16,7 @@
 
   const arr  = v => Array.isArray(v) ? v : [];
   const str  = v => (v === undefined || v === null) ? '' : String(v);
-  const exp  = s => str(s).split('{experience}').join(EXP.text);
+  const exp  = s => str(s).split('{experience}').join(EXP.text).split('{years}').join(EXP.decimalText);
   const rich = s => exp(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const plain = s => exp(s).replace(/\*\*(.+?)\*\*/g, '$1');
   // Pages CMS stores uploads as "/files/x.pdf"; the site lives under /Profile/,
@@ -67,6 +68,21 @@
       tags: arr(j.tags),
     }));
 
+    // AI section: production impact cards + one showcase project
+    const ai = data.ai || {};
+    const aiProj = ai.project || {};
+    CONFIG.ai = {
+      impact: arr(ai.impact).map(m => ({
+        value: str(m.value), title: str(m.title), desc: plain(m.desc), meta: str(m.meta),
+        color: str(m.color) || 'linear-gradient(to bottom,#7c3aed,#6366f1)',
+      })),
+      project: aiProj.title ? {
+        icon: str(aiProj.icon), kicker: str(aiProj.kicker), title: str(aiProj.title), lead: plain(aiProj.lead),
+        highlights: arr(aiProj.highlights).map(rich), flow: arr(aiProj.flow).map(plain),
+        tags: arr(aiProj.tags), github: str(aiProj.github),
+      } : null,
+    };
+
     CONFIG.projects = arr(data.projects).map(pr => ({
       icon: str(pr.icon), title: str(pr.title), desc: plain(pr.desc), tags: arr(pr.tags),
       color: str(pr.color) || 'linear-gradient(135deg,#7c3aed,#6366f1)',
@@ -86,7 +102,7 @@
     // Stats: 'experience' and 'technologies' are calculated, others use value/suffix
     CONFIG.stats = arr(data.stats).map(s => {
       if (s.auto === 'experience')
-        return { label: str(s.label), value: EXP.years, suffix: EXP.months ? `y ${EXP.months}m` : 'y' };
+        return { label: str(s.label), value: EXP.decimal, suffix: '+' };
       if (s.auto === 'technologies')
         return { label: str(s.label), value: CONFIG.techBadges.length, suffix: str(s.suffix) };
       return { label: str(s.label), value: +s.value || 0, suffix: str(s.suffix) };

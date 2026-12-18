@@ -16,9 +16,10 @@
  |  Total experience is computed from this start date on every
  |  page load, so it increases by itself each month.
  |  month is 1-based (5 = May).
- |  In profile.json, write {experience} anywhere in the tagline,
- |  bio, or highlights and it is replaced with e.g.
- |  "4 years 7 months".
+ |  In profile.json, write anywhere in the tagline, bio, or highlights:
+ |    {years}       → e.g. "4.6+"  (decimal years, rounded DOWN)
+ |    {experience}  → e.g. "4 years 7 months"
+ |  The hero counter shows the decimal form (4.6+ … 5+ on 1 May 2027).
  ─────────────────────────────────────────────────────────── */
 const CAREER_START = { year: 2022, month: 5 };
 
@@ -28,8 +29,12 @@ const EXP = (() => {
     (now.getFullYear() - CAREER_START.year) * 12 + (now.getMonth() + 1 - CAREER_START.month));
   const years = Math.floor(total / 12), months = total % 12;
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // Decimal years from the exact start day, rounded DOWN so it never overstates
+  const startDate = new Date(CAREER_START.year, CAREER_START.month - 1, 1);
+  const decimal = Math.max(0, Math.floor((now - startDate) / (365.25 * 864e5) * 10) / 10);
   return {
-    years, months, totalMonths: total,
+    years, months, totalMonths: total, decimal,
+    decimalText: decimal + '+',
     text: months ? `${plural(years, 'year')} ${plural(months, 'month')}` : plural(years, 'year'),
   };
 })();
@@ -60,6 +65,7 @@ const CONFIG = {
     { label: 'About',     href: '#about'    },
     { label: 'Skills',    href: '#skills'   },
     { label: 'Experience', href: '#experience' },
+    { label: 'AI',        href: '#ai'       },
     { label: 'Projects',  href: '#projects' },
     { label: 'Education', href: '#education' },
     { label: 'Certs',     href: '#certifications' },
@@ -70,7 +76,7 @@ const CONFIG = {
   contentFile: 'profile.json',
   adminUrl:    'https://app.pagescms.org',
 
-  // personal, stats, skillCategories, techBadges, experience,
+  // personal, stats, skillCategories, techBadges, experience, ai,
   // projects, education, certifications, aboutTags
   // → filled in from profile.json at page load (see loader.js)
 };

@@ -35,12 +35,12 @@ content:
           - name: tagline
             label: Tagline
             type: text
-            description: 'Shown under your name. Write `{experience}` to insert your auto-calculated experience (e.g. "4 years 7 months").'
+            description: 'Shown under your name. `{years}` inserts your auto-calculated experience as e.g. "4.6+"; `{experience}` as e.g. "4 years 7 months".'
           - name: bio
             label: About me (paragraphs)
             type: text
             list: true
-            description: 'One item per paragraph. Wrap words in `**double asterisks**` for bold. `{experience}` inserts your experience.'
+            description: 'One item per paragraph. Wrap words in `**double asterisks**` for bold. `{years}` inserts e.g. "4.6+", `{experience}` e.g. "4 years 7 months".'
           - name: roles
             label: Rotating roles (typewriter)
             type: string
@@ -85,7 +85,7 @@ content:
             options:
               values:
                 - { value: none, label: Use the number below }
-                - { value: experience, label: 'Auto: experience (e.g. 4y 7m)' }
+                - { value: experience, label: 'Auto: experience (e.g. 4.6+)' }
                 - { value: technologies, label: 'Auto: number of tech badges' }
           - { name: value, label: Number, type: number }
           - { name: suffix, label: Suffix (e.g. +), type: string }
@@ -167,6 +167,51 @@ content:
             label: Tags
             type: string
             list: true
+
+      # ── AI SECTION ────────────────────────────────────────
+      - name: ai
+        label: AI section
+        type: object
+        fields:
+          - name: impact
+            label: AI results (big-number cards)
+            type: object
+            list:
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: '{fields.value} {fields.title}'
+            fields:
+              - { name: value, label: Big number (e.g. ~70%), type: string }
+              - { name: title, label: Title, type: string }
+              - { name: desc, label: Description, type: text }
+              - { name: meta, label: Small line (project · tech), type: string }
+              - name: color
+                label: Side bar color
+                type: string
+                description: 'CSS color or gradient, e.g. `linear-gradient(to bottom,#7c3aed,#6366f1)`.'
+          - name: project
+            label: Showcase AI project
+            type: object
+            fields:
+              - { name: icon, label: Icon (emoji), type: string }
+              - { name: kicker, label: Small label above title, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: lead, label: One-line summary, type: text }
+              - name: highlights
+                label: Bullets
+                type: text
+                list: true
+                description: '`**bold**` supported.'
+              - name: flow
+                label: How it works (steps)
+                type: string
+                list: true
+              - name: tags
+                label: Tags
+                type: string
+                list: true
+              - { name: github, label: GitHub link (blank to hide), type: string }
 
       # ── PROJECTS ──────────────────────────────────────────
       - name: projects

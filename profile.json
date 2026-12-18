@@ -2,20 +2,20 @@
   "personal": {
     "name": "Prasad Suryavanshi",
     "nameShort": "PS",
-    "title": "Full Stack Developer · .NET · Azure · Angular",
-    "tagline": "Full Stack Developer with {experience} of experience building secure RESTful APIs, responsive Angular SPAs, and event-driven Azure cloud services for enterprise insurance-claims platforms.",
+    "title": ".NET Full Stack Developer · C# · ASP.NET Core · Angular · Microsoft Azure · Gen AI & LLM",
+    "tagline": "Full Stack .NET Developer with {years} years building enterprise insurance-claims platforms with C#, ASP.NET Core, Angular, SQL Server, and Microsoft Azure, plus production Azure AI features.",
     "bio": [
-      "I'm a **Full Stack Developer** with **{experience}** of professional experience designing, developing, and deploying enterprise web applications using **C#, .NET, Angular, SQL Server**, and **Microsoft Azure**.",
-      "I build secure **RESTful Web APIs**, responsive single-page applications, and **event-driven cloud services** with Azure Functions and Service Bus — following **SOLID principles**, design patterns, and clean, layered architecture. My toolkit spans Entity Framework Core, Dapper, Azure Blob Storage, JWT/RBAC security, and SQL performance tuning.",
-      "I work across the full delivery lifecycle — **requirement analysis, development, code review, deployment**, and **production support** — **mentor junior developers**, and work directly with clients on requirements. I use **Azure AI (Document Intelligence, OpenAI) in production**, built **ClaimSenseAI**, a local-LLM claims assistant, and use AI-assisted development (GitHub Copilot, Claude, ChatGPT) day to day."
+      "I'm a **Full Stack .NET Developer** with **{years} years** of experience building enterprise insurance-claims platforms with **C#, ASP.NET Core, Angular, SQL Server**, and **Microsoft Azure**. I'm strong in **REST APIs**, microservices, **event-driven Azure architecture**, and **SQL Server performance tuning**.",
+      "I deliver production AI features: a custom **Azure AI Document Intelligence** model that cut data entry by **~70%**, and **Azure OpenAI** image analysis that cut damage entry by **~60%**. I also build LLM apps with **RAG, Semantic Kernel**, and **Text-to-SQL**.",
+      "**Scale:** 100+ REST API endpoints across 2 enterprise products serving 5+ insurance clients. **AI impact:** ~70% less manual data entry and ~60% faster damage entry with Azure AI. **Reliability:** ~30% faster SQL queries, near-zero failed imports, and 100+ production issues resolved."
     ],
     "roles": [
       "Full Stack .NET Developer",
       "ASP.NET Core Web API Engineer",
       "Azure Cloud Developer",
       "Angular Frontend Developer",
-      "SQL Server Performance Tuner",
-      "Clean Architecture Advocate"
+      "Gen AI & LLM Developer",
+      "SQL Server Performance Tuner"
     ],
     "email": "suryavanshiprasad007@gmail.com",
     "phone": "+91 89756 74089",
@@ -25,55 +25,84 @@
     "twitter": "",
     "website": "https://ps2000007.github.io/Profile",
     "resume": "/files/Prasad_Suryavanshi_CV.pdf",
-    "avatar": ""
+    "avatar": "/files/prasad-portrait.jpg"
   },
   "stats": [
     {
-      "label": "Experience",
+      "label": "Years Experience",
       "auto": "experience",
       "value": 0,
-      "suffix": ""
+      "suffix": "+"
     },
     {
-      "label": "API Endpoints",
+      "label": "REST API Endpoints Built",
       "auto": "none",
       "value": 100,
       "suffix": "+"
     },
     {
-      "label": "Insurance Clients",
+      "label": "Insurance Clients Served",
       "auto": "none",
       "value": 5,
       "suffix": "+"
     },
     {
-      "label": "Technologies",
-      "auto": "technologies",
-      "value": 0,
-      "suffix": ""
+      "label": "Less Manual Data Entry (Azure AI)",
+      "auto": "none",
+      "value": 70,
+      "suffix": "%"
     }
   ],
   "aboutTags": [
-    "RESTful APIs",
+    "RESTful API Development",
     "Event-Driven Architecture",
     "Clean Architecture",
     "SOLID & Design Patterns",
-    "Repository & UoW",
-    "JWT & RBAC",
-    "Azure Functions",
-    "Service Bus",
-    "Blob Storage",
-    "EF Core",
-    "Dapper",
-    "SQL Performance Tuning",
     "Third-Party Integrations",
+    "SQL Performance Tuning",
+    "JWT & RBAC Security",
     "Production Support",
-    "Azure OpenAI",
-    "Local LLMs / RAG",
-    "Agile / Scrum",
-    "AI-Assisted Dev"
+    "Generative AI & LLM Apps",
+    "RAG & Vector Search",
+    "AI-Assisted Development"
   ],
   "skillCategories": [
+    {
+      "icon": "🤖",
+      "title": "Generative AI & LLM",
+      "skills": [
+        {
+          "name": "Azure OpenAI · Prompt Engineering · Structured Output",
+          "level": 85,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "Azure AI Document Intelligence · OCR",
+          "level": 86,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "RAG · Embeddings · Vector Search · Azure AI Search",
+          "level": 80,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "Semantic Kernel · LangChain · Text-to-SQL",
+          "level": 78,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "Ollama · Qwen LLM · AI Agents · MCP",
+          "level": 75,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "Python",
+          "level": 65,
+          "color": "#a78bfa"
+        }
+      ]
+    },
     {
       "icon": "🔷",
       "title": "Backend · .NET",
@@ -84,7 +113,7 @@
           "color": "#60a5fa"
         },
         {
-          "name": "ASP.NET Core Web API",
+          "name": "ASP.NET Core Web API · .NET 10",
           "level": 92,
           "color": "#60a5fa"
         },
@@ -107,6 +136,11 @@
           "name": "DI · Middleware · async/await",
           "level": 86,
           "color": "#60a5fa"
+        },
+        {
+          "name": "Serilog · SignalR · Caching · Redis",
+          "level": 78,
+          "color": "#60a5fa"
         }
       ]
     },
@@ -115,7 +149,7 @@
       "title": "Frontend · Angular",
       "skills": [
         {
-          "name": "Angular",
+          "name": "Angular 21 (6 to 21)",
           "level": 88,
           "color": "#f87171"
         },
@@ -135,7 +169,7 @@
           "color": "#f87171"
         },
         {
-          "name": "HTML · CSS · SCSS",
+          "name": "JavaScript · HTML5 · CSS3 · SCSS",
           "level": 86,
           "color": "#f87171"
         }
@@ -148,32 +182,32 @@
         {
           "name": "Azure Functions (HTTP · Timer · Service Bus)",
           "level": 87,
-          "color": "accent2"
+          "color": "#22d3ee"
         },
         {
           "name": "Azure Service Bus",
           "level": 85,
-          "color": "accent2"
+          "color": "#22d3ee"
         },
         {
           "name": "Azure Blob Storage",
           "level": 88,
-          "color": "accent2"
+          "color": "#22d3ee"
         },
         {
           "name": "Azure App Service",
           "level": 80,
-          "color": "accent2"
+          "color": "#22d3ee"
         },
         {
           "name": "Microsoft Graph API",
           "level": 76,
-          "color": "accent2"
+          "color": "#22d3ee"
         },
         {
-          "name": "Azure SQL Database",
-          "level": 82,
-          "color": "accent2"
+          "name": "Azure SQL · Application Insights",
+          "level": 80,
+          "color": "#22d3ee"
         }
       ]
     },
@@ -197,12 +231,7 @@
           "color": "#34d399"
         },
         {
-          "name": "Database Design",
-          "level": 85,
-          "color": "#34d399"
-        },
-        {
-          "name": "EF Core Migrations",
+          "name": "Query Optimization · Database Design",
           "level": 86,
           "color": "#34d399"
         },
@@ -233,11 +262,6 @@
           "color": "#f59e0b"
         },
         {
-          "name": "Event-Driven Architecture",
-          "level": 85,
-          "color": "#f59e0b"
-        },
-        {
           "name": "JWT · RBAC",
           "level": 88,
           "color": "#f59e0b"
@@ -256,58 +280,32 @@
         {
           "name": "Git · GitHub · SourceTree",
           "level": 88,
-          "color": "accent"
+          "color": "#f472b6"
         },
         {
           "name": "Postman · Swagger",
           "level": 88,
-          "color": "accent"
+          "color": "#f472b6"
         },
         {
           "name": "Debugging & Root Cause Analysis",
           "level": 88,
-          "color": "accent"
+          "color": "#f472b6"
         },
         {
-          "name": "Unit & Regression Testing",
+          "name": "xUnit · Moq · Regression Testing",
           "level": 80,
-          "color": "accent"
+          "color": "#f472b6"
         },
         {
-          "name": "Azure DevOps · CI/CD · Docker",
+          "name": "Agile / Scrum · JIRA · Code Reviews",
+          "level": 86,
+          "color": "#f472b6"
+        },
+        {
+          "name": "Azure DevOps · CI/CD · Docker · Kubernetes",
           "level": 70,
-          "color": "accent"
-        }
-      ]
-    },
-    {
-      "icon": "🤖",
-      "title": "AI & LLMs",
-      "skills": [
-        {
-          "name": "Azure AI Document Intelligence",
-          "level": 84,
-          "color": "#e879f9"
-        },
-        {
-          "name": "Azure OpenAI",
-          "level": 82,
-          "color": "#e879f9"
-        },
-        {
-          "name": "Ollama · Qwen (Local LLM)",
-          "level": 78,
-          "color": "#e879f9"
-        },
-        {
-          "name": "RAG",
-          "level": 76,
-          "color": "#e879f9"
-        },
-        {
-          "name": "Text-to-SQL",
-          "level": 78,
-          "color": "#e879f9"
+          "color": "#f472b6"
         }
       ]
     }
@@ -321,44 +319,60 @@
     "EF Core",
     "Dapper",
     "LINQ",
+    ".NET 10",
+    ".NET Core",
+    "Serilog",
+    "SignalR",
+    "Redis",
     "Angular",
     "TypeScript",
+    "JavaScript",
     "RxJS",
-    "HTML",
-    "CSS",
+    "HTML5",
+    "CSS3",
     "SCSS",
     "SQL Server",
     "T-SQL",
+    "Azure SQL",
     "Azure Functions",
     "Azure Service Bus",
     "Azure Blob Storage",
     "Azure App Service",
-    "Azure SQL Database",
+    "Application Insights",
     "Microsoft Graph API",
-    "Azure AI Document Intelligence",
     "Azure OpenAI",
-    "Ollama",
-    "Qwen",
+    "Azure AI Document Intelligence",
+    "Azure AI Search",
     "RAG",
+    "Embeddings",
+    "Vector Search",
+    "Semantic Kernel",
+    "LangChain",
     "Text-to-SQL",
+    "Ollama",
+    "Qwen LLM",
+    "MCP",
+    "Python",
     "JWT",
     "RBAC",
     "OAuth 2.0",
     "Clean Architecture",
     "Microservices",
-    "Event-Driven",
-    "SOLID",
     "Repository Pattern",
     "iText 7",
     "ABCpdf",
     "Telerik Reporting",
+    "xUnit",
+    "Moq",
     "Git",
     "GitHub",
     "Azure DevOps",
+    "CI/CD",
     "Docker",
+    "Kubernetes",
     "Visual Studio",
     "VS Code",
-    "Source Tree",
+    "Sourcetree",
     "Postman",
     "Swagger",
     "SSMS",
@@ -370,39 +384,42 @@
   ],
   "experience": [
     {
-      "role": "Programmer Analyst — Full Stack Developer",
-      "company": "Rheal Software",
+      "role": "Programmer Analyst — Full Stack .NET Developer",
+      "company": "Rheal Software Pvt. Ltd.",
       "period": "May 2022 — Present",
       "type": "Pune, India · Full-time",
       "highlights": [
-        "Built and enhanced **100+ REST API endpoints** for claims platforms used by **5+ insurance clients**.",
-        "Resolved **100+ production issues** through root-cause analysis across APIs, Azure services, and databases.",
-        "**Mentored 2 junior developers**, performed code reviews, and joined client calls to gather and clarify requirements."
+        "Own full-stack delivery of two insurance-claims products used by **5+ clients**, from requirements to production support.",
+        "Built and enhanced **100+ REST API endpoints** with C# and ASP.NET Core in Agile sprints, documented with Swagger and secured with JWT and RBAC.",
+        "Designed event-driven background jobs with **Azure Functions** and **Service Bus**, moving long-running work off user-facing APIs to improve response times.",
+        "Integrated **3 insurance platforms**, XactAnalysis, Xactimate, and Symbility, with retries and audit logging.",
+        "Tuned SQL Server queries, indexes, and stored procedures, and optimized EF Core and Dapper data access.",
+        "Led AI features from proof of concept to production: OCR with **Azure AI Document Intelligence** and photo damage analysis with **Azure OpenAI**.",
+        "Resolved **100+ production issues** through root cause analysis using Application Insights and logging.",
+        "Mentored 2 junior developers, led code reviews, gathered client requirements, wrote xUnit tests, and supported CI/CD releases."
       ],
       "projects": [
         {
-          "name": "Clear Point Claims — Claims Management System (CMS)",
-          "stack": "ASP.NET Web API 2 · Angular 6 · .NET Framework 4.7.2 · Dapper · SQL Server · Azure · Azure AI",
+          "name": "Clear Point Claims — Insurance Claims Management System",
+          "stack": "C# · .NET Framework 4.7.2 · ASP.NET Web API · Angular · Dapper · SQL Server · Azure Functions · Service Bus · Azure AI Document Intelligence · Telerik Reporting",
           "highlights": [
-            "Developed end-to-end claim-processing workflows and RESTful APIs for claim intake, notes, tasks, documents, inspections, invoicing, administration, and reporting — with DTOs and Swagger documentation.",
-            "Implemented event-driven background processing with **Azure Functions** and **Azure Service Bus** for claim imports, integration messages, report generation, and email/SMS notifications.",
-            "Integrated external insurance platforms — **XactAnalysis, Xactimate, and Symbility** — for claim/FNOL imports, estimates, status updates, notes, and documents.",
-            "Built retry and message-redelivery workflows with persisted retry attempts and audit logging, using Azure Blob Storage for payloads and logs to support reprocessing of failed integrations — cutting failed imports to **near zero**.",
-            "Implemented **JWT authentication** and **tenant-aware RBAC** across user and administrator operations.",
-            "Trained a custom **Azure AI Document Intelligence** model on handwritten forms, cutting manual data entry by **~70%**.",
-            "Optimized SQL Server stored procedures using execution plans and indexing for high-volume claim grids, filtering, sorting, and pagination — reducing query time by **~30%**."
+            "Enterprise claims platform with **15 business modules** and **120+ API controllers** that handles the full claim lifecycle for insurance clients, from first notice of loss to inspection, invoicing, and reporting.",
+            "**AI Document Processing:** Trained a custom **Azure AI Document Intelligence** model on labelled handwritten inspection forms; uploaded forms are read automatically and fields are saved to the claim and database, cutting manual entry by **~70%**.",
+            "Developed and enhanced REST APIs across claims, administration, invoicing, call center, payout deduction, reports, time log, and a mobile field-adjuster API, in an **N-tier architecture** secured with JWT and RBAC.",
+            "Integrated **XactAnalysis, Xactimate, and Symbility** for claim and FNOL imports, estimates, status updates, notes, and documents, with retry handling, message redelivery, and audit logging, reducing failed imports to **near zero**.",
+            "Automated claim imports, email and SMS notifications, and inspection-report and photo-sheet PDFs with **iText 7 and ABCpdf**, running as Azure Functions triggered by Service Bus queues.",
+            "Optimized SQL Server queries, indexes, and stored procedures, reducing query time by **~30%** on heavy claim screens."
           ]
         },
         {
           "name": "Grip — Claim Inspection & Document Management Platform",
-          "stack": "ASP.NET Core Web API (.NET 10) · Angular 21 · EF Core · SQL Server · Azure · Azure OpenAI",
+          "stack": "C# · .NET 10 · ASP.NET Core Web API · Angular 21 · EF Core · SQL Server · Azure Functions · Blob Storage · Azure OpenAI",
           "highlights": [
-            "Built claim, inspection, document management, and invoicing modules with scalable RESTful APIs and reusable Angular components, reactive forms, and RxJS data flows.",
-            "Used **Azure OpenAI** to analyse claim photos and auto-fill damage details, cutting entry time by **~60%**.",
-            "Designed the data-access layer with **EF Core Code First** — entities, relationships, constraints, and migrations.",
-            "Engineered high-performance **Azure Functions** that stream large inspection photo collections from Blob Storage into ZIP archives via the Azure SDK, significantly reducing memory consumption.",
-            "Automated inspection report and photo-sheet PDFs with **iText 7 and ABCpdf**, plus invoice generation from inspection and estimate data — eliminating manual document preparation.",
-            "Optimized EF Core LINQ queries and API payloads to handle large claim records and extensive photo collections efficiently."
+            "A modern cloud platform used by insurance carriers and field adjusters to manage claim inspections, photos, documents, and invoicing from a single web application.",
+            "**AI Damage Analysis:** Integrated **Azure OpenAI** vision models to analyse inspection photos and auto-fill damage details into the claim; designed prompts that return structured output mapped to claim fields, cutting damage-entry time by **~60%**.",
+            "Built claim, inspection, document management, and invoicing modules with reusable **Angular 21** components, services, and reactive forms, including automated invoice generation from inspection and estimate data.",
+            "Designed the data layer with **EF Core Code First**, covering entities, relationships, migrations, and LINQ queries, and optimized database queries and API payloads for faster page loads.",
+            "Engineered **Azure Functions** that stream large inspection photo sets from Blob Storage directly into ZIP archives, reducing memory use and speeding up bulk exports."
           ]
         }
       ],
@@ -415,29 +432,84 @@
         "Azure Functions",
         "Service Bus",
         "Blob Storage",
+        "Azure OpenAI",
+        "Azure AI Document Intelligence",
         "EF Core",
         "Dapper",
         "SQL Server",
         "JWT / RBAC",
-        "Azure AI",
-        "Azure OpenAI",
-        "iText 7"
+        "xUnit",
+        "Telerik Reporting"
       ]
     }
   ],
+  "ai": {
+    "impact": [
+      {
+        "value": "~70%",
+        "title": "Less manual data entry",
+        "desc": "Custom Azure AI Document Intelligence model trained on labelled handwritten inspection forms. Uploaded forms are read automatically and the fields are saved to the claim.",
+        "meta": "Clear Point Claims · Azure AI Document Intelligence · OCR",
+        "color": "linear-gradient(to bottom,#7c3aed,#6366f1)"
+      },
+      {
+        "value": "~60%",
+        "title": "Faster damage entry",
+        "desc": "Azure OpenAI vision models analyse inspection photos and auto-fill damage details, using prompts that return structured output mapped to claim fields.",
+        "meta": "Grip · Azure OpenAI · Prompt Engineering · Structured Output",
+        "color": "linear-gradient(to bottom,#06b6d4,#0ea5e9)"
+      }
+    ],
+    "project": {
+      "icon": "🧠",
+      "kicker": "Personal project · Generative AI",
+      "title": "ClaimSenseAI — Generative AI Claims Assistant",
+      "lead": "A private AI assistant that lets claim handlers query claim documents and claim data in plain English.",
+      "highlights": [
+        "Built a **RAG pipeline** where uploaded claim PDFs are split into chunks, converted to **embeddings**, and searched with **vector search**, so the LLM answers from the relevant passages instead of guessing.",
+        "Used **Semantic Kernel** and **Text-to-SQL** to turn plain-English questions into SQL queries over a claims database and answer them with live claim data.",
+        "Connected the LLM to claim data through **MCP (Model Context Protocol)** tools that call secured APIs to access the database, with **JWT authentication** and **role-based authorization** so each user can only reach the claims they are permitted to see.",
+        "Runs fully on a locally hosted **Qwen LLM via Ollama** with no external AI API, keeping sensitive claim data private."
+      ],
+      "flow": [
+        "Claim PDFs uploaded",
+        "Chunked & converted to embeddings",
+        "Vector search finds relevant passages",
+        "Semantic Kernel picks MCP tools · Text-to-SQL builds the query",
+        "MCP tools call secured APIs (JWT + RBAC) to read the database",
+        "Local Qwen LLM (Ollama) answers in plain English"
+      ],
+      "tags": [
+        "C#",
+        "Ollama",
+        "Qwen LLM",
+        "Semantic Kernel",
+        "MCP",
+        "RAG",
+        "Embeddings",
+        "Vector Search",
+        "Text-to-SQL",
+        "JWT / RBAC",
+        "SQL Server"
+      ],
+      "github": "https://github.com/PS2000007/ClaimSenseAI"
+    }
+  },
   "projects": [
     {
       "icon": "📋",
-      "title": "Clear Point Claims — CMS",
-      "desc": "Enterprise claims management system across 9 modules — intake, FNOL, inspections, invoicing, reporting. Integrates XactAnalysis, Xactimate, and Symbility with retries (failed imports cut to near zero), a custom Azure AI Document Intelligence model that cut data entry by ~70%, and SQL tuning that reduced query time by ~30%.",
+      "title": "Clear Point Claims — Insurance Claims Management System",
+      "desc": "Enterprise claims platform with 15 business modules and 120+ API controllers, covering the full claim lifecycle from FNOL to inspection, invoicing, and reporting. Custom Azure AI Document Intelligence model reads handwritten inspection forms (~70% less manual entry). Event-driven Azure Functions + Service Bus processing, integrations with XactAnalysis, Xactimate, and Symbility, retry/redelivery with audit logging, and tenant-aware JWT + RBAC security.",
       "tags": [
-        "ASP.NET Web API 2",
+        ".NET Framework 4.7.2",
+        "ASP.NET Web API",
         "Angular",
         "Dapper",
         "SQL Server",
         "Azure Functions",
         "Service Bus",
-        "Azure AI"
+        "Azure AI",
+        "Telerik"
       ],
       "color": "linear-gradient(135deg,#7c3aed,#6366f1)",
       "github": "",
@@ -447,34 +519,18 @@
     {
       "icon": "🔍",
       "title": "Grip — Claim Inspection & Document Platform",
-      "desc": "Inspection, document management, and invoicing platform on .NET 10 and Angular 21. Azure OpenAI analyses claim photos and auto-fills damage details (~60% faster entry); EF Core Code-First data layer; streaming Azure Functions build ZIP archives of large photo sets straight from Blob Storage.",
+      "desc": "Inspection, document management, and invoicing platform on .NET 10 and Angular 21. Azure OpenAI vision analyzes inspection photos and auto-fills damage details (~60% faster damage entry). EF Core Code-First data layer, streaming Azure Functions that build ZIP archives of large photo sets straight from Blob Storage, and automated PDF reports and photo sheets with iText 7 and ABCpdf.",
       "tags": [
         ".NET 10",
         "Angular 21",
         "EF Core",
         "Azure OpenAI",
+        "Azure Blob",
         "Azure Functions",
-        "Blob Storage"
+        "iText 7"
       ],
       "color": "linear-gradient(135deg,#06b6d4,#0ea5e9)",
       "github": "",
-      "live": "",
-      "featured": true
-    },
-    {
-      "icon": "🤖",
-      "title": "ClaimSenseAI — AI Claims Assistant",
-      "desc": "Personal project: upload claim PDFs and ask questions in plain English, answered by a local Qwen LLM via Ollama. The LLM is connected to a claims database, turning questions into queries over live claim data — and runs entirely on a local model with no external AI API, keeping claim documents private.",
-      "tags": [
-        "Ollama",
-        "Qwen",
-        "RAG",
-        "Text-to-SQL",
-        "Local LLM",
-        "SQL Server"
-      ],
-      "color": "linear-gradient(135deg,#d946ef,#8b5cf6)",
-      "github": "https://github.com/PS2000007/ClaimSenseAI",
       "live": "",
       "featured": true
     },
@@ -539,18 +595,18 @@
     {
       "icon": "🎓",
       "degree": "Master of Computer Applications (MCA)",
-      "school": "Sinhgad Institute of Management and Computer Application · Savitribai Phule Pune University",
+      "school": "Sinhgad Institute of Management & Computer Application · Savitribai Phule Pune University",
       "place": "Pune, India",
       "period": "Nov 2020 — Oct 2022",
       "score": "CGPA 8.85 / 10"
     },
     {
       "icon": "📘",
-      "degree": "BBA — Computer Application (BBA-CA)",
+      "degree": "Bachelor of Business Administration — Computer Applications (BBA-CA)",
       "school": "Dada Patil College · Savitribai Phule Pune University",
       "place": "Karjat, India",
       "period": "Jun 2017 — Nov 2020",
-      "score": "71.67%"
+      "score": "Score 71.67%"
     }
   ],
   "certifications": [
